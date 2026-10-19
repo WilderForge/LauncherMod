@@ -34,6 +34,7 @@ public final class DiscoveryLaunch {
 				"-Dfabric.socketTimeout=" + TIMEOUT_SECONDS,
 				"-Dfabric.websocketDiscovery=true",
 				"-Dfabric.log.file=logs/discovery-loader.log",
+				"-Dfabric.noGui=true",
 				"-Dlog4j2.configurationFile=" + directory.resolve(".multimyth/discovery-log4j2.xml").toUri(),
 				"-Xlog:class+load=info",
 				"-cp", directory.resolve("*") + File.pathSeparator + directory.resolve("fabric").resolve("*"),
