@@ -22,6 +22,8 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.wildermods.multimyth.ui.FancyBackground;
+import static com.wildermods.wilderforge.api.mixins.v1.Initializer.*;
+import static com.wildermods.wilderforge.api.mixins.v1.Descriptor.*;
 import com.worldwalkergames.legacy.context.ClientDataContext;
 import com.worldwalkergames.legacy.splash.SplashDisplay;
 import com.worldwalkergames.ui.FancyPanelDrawable;
@@ -42,20 +44,28 @@ public class SplashDisplayBrandingMixin {
 	private @Mutable @Shadow Texture spiritTex;
 	
 	@WrapOperation(
-		method = "<init>",
+		method = CONSTRUCTOR,
 		at = @At(
-			value = "FIELD",
-			target = "spiritTex",
-			opcode = Opcodes.PUTFIELD
+			value = "INVOKE",
+			target = "Lcom/worldwalkergames/legacy/context/ClientDataContext;"
+					+ "loadLocalizedTextureNoCache("
+						+ STRING
+						+ STRING
+					+ ")Lcom/badlogic/gdx/graphics/Texture;"
 		),
 		require = 4
 	)
-	private void replaceBrandingImage(SplashDisplay thiz, Texture texture, Operation<Void> original) {
-		original.call(thiz, new FancyBackground(dataContext).get());
+	private Texture replaceBrandingImage(
+		ClientDataContext context,
+		String path,
+		String extension,
+		Operation<Texture> original
+	) {
+		return new FancyBackground(context).get();
 	}
 	
 	@WrapOperation(
-		method = "<init>",
+		method = CONSTRUCTOR,
 		at = @At(
 			value = "NEW",
 			target = "(Lcom/badlogic/gdx/graphics/g2d/TextureRegion;)Lcom/badlogic/gdx/scenes/scene2d/ui/Image;"

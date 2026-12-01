@@ -11,7 +11,9 @@
 	
 	"mixins": [
 		"launcher.mixins.json",
-		"launcher.mixins.branding.json"
+		"launcher.mixins.branding.json",
+		"launcher.mixins.noexit.json",
+		"launcher.mixins.strip.json"
 	],
 	"depends":{
 		"wildermyth": "1.16.562",
